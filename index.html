@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolutor de Sistemas de Ecuaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            padding: 50px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .equation-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            font-size: 16px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistema de Ecuaciones 2x2</h2>
+    <p>Introduce los coeficientes para el sistema:</p>
+    
+    <div class="equation-row">
+        <input type="number" id="a1" value="1"> <span>x +</span>
+        <input type="number" id="b1" value="1"> <span>y =</span>
+        <input type="number" id="c1" value="5">
+    </div>
+
+    <div class="equation-row">
+        <input type="number" id="a2" value="1"> <span>x -</span>
+        <input type="number" id="b2" value="1"> <span>y =</span>
+        <input type="number" id="c2" value="1">
+    </div>
+
+    <button onclick="resolverSistema()">Resolver Sistema</button>
+
+    <div class="result" id="resultado">
+        El resultado aparecerá aquí.
+    </div>
+</div>
+
+<script>
+function resolverSistema() {
+    // Obtener los valores de los inputs
+    const a1 = parseFloat(document.getElementById('a1').value);
+    const b1 = parseFloat(document.getElementById('b1').value);
+    const c1 = parseFloat(document.getElementById('c1').value);
+    
+    const a2 = parseFloat(document.getElementById('a2').value);
+    const b2 = parseFloat(document.getElementById('b2').value);
+    const c2 = parseFloat(document.getElementById('c2').value);
+
+    // Validar que no haya campos vacíos
+    if (isNaN(a1) || isNaN(b1) || isNaN(c1) || isNaN(a2) || isNaN(b2) || isNaN(c2)) {
+        document.getElementById('resultado').innerHTML = "Por favor, llena todos los campos.";
+        return;
+    }
+
+    // Calcular el determinante principal (D)
+    // | a1  b1 |
+    // | a2  b2 |
+    const D = (a1 * b2) - (b1 * a2);
+
+    // Calcular el determinante de X (Dx)
+    // | c1  b1 |
+    // | c2  b2 |
+    const Dx = (c1 * b2) - (b1 * c2);
+
+    // Calcular el determinante de Y (Dy)
+    // | a1  c1 |
+    // | a2  c2 |
+    const Dy = (a1 * c2) - (c1 * a2);
+
+    const divResultado = document.getElementById('resultado');
+
+    // Analizar el determinante
+    if (D !== 0) {
+        // Sistema compatible determinado (solución única)
+        const x = Dx / D;
+        const y = Dy / D;
+        
+        // Mostrar con un máximo de 2 decimales si no son enteros
+        divResultado.innerHTML = `Solución Única:<br>x = ${Number(x.toFixed(2))}<br>y = ${Number(y.toFixed(2))}`;
+    } else {
+        // Si D es 0, el sistema puede no tener solución o tener infinitas
+        if (Dx === 0 && Dy === 0) {
+            divResultado.innerHTML = "El sistema tiene infinitas soluciones (Compatible Indeterminado).";
+        } else {
+            divResultado.innerHTML = "El sistema no tiene solución (Incompatible).";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
